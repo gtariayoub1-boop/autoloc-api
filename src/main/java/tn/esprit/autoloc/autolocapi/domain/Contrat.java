@@ -1,4 +1,5 @@
 package tn.esprit.autoloc.autolocapi.domain;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -29,9 +30,11 @@ public class Contrat {
     @Column(nullable = false)
     private boolean valide;
 
+
+    @JsonIgnore
     @OneToOne(mappedBy = "contrat")
     private Reservation reservation;
-
+    @JsonIgnore
     @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL)
     private Set<Paiement> paiements;
 }

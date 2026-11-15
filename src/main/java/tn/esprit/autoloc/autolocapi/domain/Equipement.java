@@ -1,4 +1,5 @@
 package tn.esprit.autoloc.autolocapi.domain;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -22,6 +23,13 @@ public class Equipement {
     @Column(nullable = false, length = 100)
     private String libelle;
 
+    // Equipement
+    @JsonIgnore
     @ManyToMany(mappedBy = "equipements", fetch = FetchType.LAZY)
     private Set<Vehicule> vehicules;
+
+    // Client
+    @JsonIgnore
+    @OneToMany(mappedBy = "client", cascade = CascadeType.PERSIST)
+    private Set<Reservation> reservations;
 }

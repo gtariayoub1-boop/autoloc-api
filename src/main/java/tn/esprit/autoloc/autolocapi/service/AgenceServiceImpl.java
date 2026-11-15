@@ -1,0 +1,43 @@
+package tn.esprit.autoloc.autolocapi.service;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import tn.esprit.autoloc.autolocapi.domain.Agence;
+import tn.esprit.autoloc.autolocapi.repository.IAgenceRepository;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class AgenceServiceImpl implements IAgenceService {
+
+    private final IAgenceRepository agenceRepository;
+
+    @Override
+    public Agence addAgence(Agence agence) {
+        return agenceRepository.save(agence);
+    }
+
+    @Override
+    public Agence updateAgence(Agence agence) {
+        return agenceRepository.save(agence);
+    }
+
+    @Override
+    public Agence retrieveAgence(Long idAgence) {
+        Agence agence = agenceRepository.findById(idAgence).orElse(null);
+        if (agence == null) {
+            throw new RuntimeException("Agence introuvable avec l'id : " + idAgence);
+        }
+        return agence;
+    }
+
+    @Override
+    public List<Agence> retrieveAllAgences() {
+        return agenceRepository.findAll();
+    }
+
+    @Override
+    public void deleteAgence(Long idAgence) {
+        agenceRepository.deleteById(idAgence);
+    }
+}

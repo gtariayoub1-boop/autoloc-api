@@ -8,4 +8,6 @@ public interface IEmployeService {
     Employe retrieveEmploye(Long idEmploye);
     List<Employe> retrieveAllEmployes();
     void deleteEmploye(Long idEmploye);
+    Employe affecterEmploye(Long idEmploye, Long idAgence);
+    Employe desaffecterEmploye(Long idEmploye);
 }
