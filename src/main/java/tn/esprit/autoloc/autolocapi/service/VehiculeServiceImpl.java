@@ -17,9 +17,14 @@ public class VehiculeServiceImpl implements IVehiculeService {
     private final IVehiculeRepository vehiculeRepository;
     private final IAgenceRepository agenceRepository;
     private final IEquipementRepository equipementRepository;
+    private final VehiculeValidator vehiculeValidator;
+    private final JournalisationService journalisationService;
 
     @Override
     public Vehicule addVehicule(Vehicule vehicule) {
+        // SRP : la validation et la journalisation sont déléguées à des classes dédiées
+        vehiculeValidator.valider(vehicule);
+        journalisationService.journaliser("Ajout du véhicule " + vehicule.getImmatriculation());
         return vehiculeRepository.save(vehicule);
     }
 

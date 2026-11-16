@@ -76,11 +76,11 @@
         </dependency>
 
         <dependency>
-            <groupId>org.springd</groupId>
+            <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
             <version>3.0.3</version>
         </dependency>
-        oc
+
     </dependencies>
 
     <build>
