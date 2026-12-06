@@ -1,4 +1,6 @@
 package tn.esprit.autoloc.autolocapi.service;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.autolocapi.domain.Client;
@@ -56,5 +58,22 @@ public class ClientServiceImpl implements IClientService {
     @Override
     public ClientResponseDto retrieveClientDto(Long idClient) {
         return clientMapper.toResponseDto(retrieveClient(idClient));
+    }
+
+    // ======================= Atelier JPQL =======================
+
+    // Transforme chaque Object[] [idClient, nom, prenom, count] en objet JSON lisible
+    @Override
+    public List<Map<String, Object>> countReservationsByClient() {
+        return clientRepository.countReservationsByClient().stream()
+                .map(row -> {
+                    Map<String, Object> m = new LinkedHashMap<>();
+                    m.put("idClient", row[0]);
+                    m.put("nom", row[1]);
+                    m.put("prenom", row[2]);
+                    m.put("nombreReservations", row[3]);
+                    return m;
+                })
+                .toList();
     }
 }

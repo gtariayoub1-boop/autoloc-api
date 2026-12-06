@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.autolocapi.web.controller;
 
+import java.util.Map;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -61,5 +62,13 @@ public class ClientController {
     @DeleteMapping("/client/remove-client/{client-id}")
     public void removeClient(@PathVariable("client-id") Long clientId) {
         clientService.deleteClient(clientId);
+    }
+
+    // ======================= Atelier JPQL =======================
+
+    // 4. GET /client/count-reservations
+    @GetMapping("/client/count-reservations")
+    public List<Map<String, Object>> countReservationsByClient() {
+        return clientService.countReservationsByClient();
     }
 }

@@ -139,4 +139,12 @@ public class VehiculeController {
     public List<Vehicule> triTarifDecroissant() {
         return vehiculeService.findAllTriesParTarifDecroissant();
     }
+
+    // ======================= Atelier JPQL =======================
+
+    // 1. GET /vehicule/agence/1
+    @GetMapping("/agence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable("idAgence") Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
 }

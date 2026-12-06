@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.autolocapi.web.controller;
 
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.autolocapi.domain.Agence;
@@ -50,5 +51,13 @@ public class AgenceController {
     @GetMapping("/nom-termine")
     public List<Agence> nomTermine(@RequestParam("suffixe") String suffixe) {
         return agenceService.findByNomSeTerminantPar(suffixe);
+    }
+
+    // ======================= Atelier JPQL =======================
+
+    // 3. GET /agence/count-vehicules
+    @GetMapping("/count-vehicules")
+    public List<Map<String, Object>> countVehiculesByAgence() {
+        return agenceService.countVehiculesByAgence();
     }
 }

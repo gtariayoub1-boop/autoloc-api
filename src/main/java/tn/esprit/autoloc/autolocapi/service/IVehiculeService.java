@@ -29,4 +29,7 @@ public interface IVehiculeService {
     List<Vehicule> findByMarqueEtTarifInferieurA(String marque, BigDecimal montant);       // 13
     List<Vehicule> findByStatutTriesParTarifCroissant(StatutVehicule statut);    // 17
     List<Vehicule> findAllTriesParTarifDecroissant();                            // 18
+
+    // ---------- Atelier JPQL ----------
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
 }

@@ -71,4 +71,12 @@ public class ReservationController {
             @RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         return reservationService.findByDateFinAvant(date);
     }
+
+    // ======================= Atelier JPQL =======================
+
+    // 2. GET /reservation/client/4
+    @GetMapping("/reservation/client/{idClient}")
+    public List<ReservationResponseDto> getReservationsByClientJpql(@PathVariable("idClient") Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
 }

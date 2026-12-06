@@ -68,4 +68,12 @@ public class ReservationServiceImpl implements IReservationService {
     public List<ReservationResponseDto> findByDateFinAvant(LocalDate date) {
         return reservationMapper.toResponseDtoList(reservationRepository.findByDateFinBefore(date));
     }
+
+    // ======================= Atelier JPQL =======================
+
+    // Converti en DTO pour ne pas sérialiser Client/Vehicule (boucle JSON Client <-> Reservation)
+    @Override
+    public List<ReservationResponseDto> getReservationsByClient(Long idClient) {
+        return reservationMapper.toResponseDtoList(reservationRepository.getReservationsByClient(idClient));
+    }
 }

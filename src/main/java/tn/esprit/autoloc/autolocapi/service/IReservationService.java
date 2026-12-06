@@ -19,4 +19,7 @@ public interface IReservationService {
     // ---------- Atelier Keywords (réponses en DTO) ----------
     List<ReservationResponseDto> findByDateDebutApres(LocalDate date); // 14
     List<ReservationResponseDto> findByDateFinAvant(LocalDate date);   // 15
+
+    // ---------- Atelier JPQL ----------
+    List<ReservationResponseDto> getReservationsByClient(Long idClient);
 }

@@ -1,5 +1,7 @@
 package tn.esprit.autoloc.autolocapi.service;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.autolocapi.domain.Agence;
@@ -51,5 +53,21 @@ public class AgenceServiceImpl implements IAgenceService {
     @Override
     public List<Agence> findByNomSeTerminantPar(String suffixe) {
         return agenceRepository.findByNomEndingWithIgnoreCase(suffixe);
+    }
+
+    // ======================= Atelier JPQL =======================
+
+    // Transforme chaque Object[] [idAgence, nom, count] en objet JSON lisible
+    @Override
+    public List<Map<String, Object>> countVehiculesByAgence() {
+        return agenceRepository.countVehiculesByAgence().stream()
+                .map(row -> {
+                    Map<String, Object> m = new LinkedHashMap<>();
+                    m.put("idAgence", row[0]);
+                    m.put("nomAgence", row[1]);
+                    m.put("nombreVehicules", row[2]);
+                    return m;
+                })
+                .toList();
     }
 }

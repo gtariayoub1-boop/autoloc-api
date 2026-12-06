@@ -1,4 +1,5 @@
 package tn.esprit.autoloc.autolocapi.service;
+import java.util.Map;
 import tn.esprit.autoloc.autolocapi.domain.Client;
 import tn.esprit.autoloc.autolocapi.dto.ClientRequestDto;
 import tn.esprit.autoloc.autolocapi.dto.ClientResponseDto;
@@ -14,4 +15,7 @@ public interface IClientService {
     // Version DTO
     ClientResponseDto addClient(ClientRequestDto dto);
     ClientResponseDto retrieveClientDto(Long idClient);
+
+    // ---------- Atelier JPQL ----------
+    List<Map<String, Object>> countReservationsByClient();
 }
