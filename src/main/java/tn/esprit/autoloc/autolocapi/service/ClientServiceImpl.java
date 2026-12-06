@@ -2,6 +2,9 @@ package tn.esprit.autoloc.autolocapi.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.autolocapi.domain.Client;
+import tn.esprit.autoloc.autolocapi.dto.ClientRequestDto;
+import tn.esprit.autoloc.autolocapi.dto.ClientResponseDto;
+import tn.esprit.autoloc.autolocapi.mapper.ClientMapper;
 import tn.esprit.autoloc.autolocapi.repository.IClientRepository;
 import java.util.List;
 
@@ -10,6 +13,7 @@ import java.util.List;
 public class ClientServiceImpl implements IClientService {
 
     private final IClientRepository clientRepository;
+    private final ClientMapper clientMapper;
 
     @Override
     public Client addClient(Client client) {
@@ -38,5 +42,19 @@ public class ClientServiceImpl implements IClientService {
     @Override
     public void deleteClient(Long idClient) {
         clientRepository.deleteById(idClient);
+    }
+
+    // ---------- DTO ----------
+
+    @Override
+    public ClientResponseDto addClient(ClientRequestDto dto) {
+        Client client = clientMapper.toEntity(dto);
+        Client saved = clientRepository.save(client);
+        return clientMapper.toResponseDto(saved);
+    }
+
+    @Override
+    public ClientResponseDto retrieveClientDto(Long idClient) {
+        return clientMapper.toResponseDto(retrieveClient(idClient));
     }
 }

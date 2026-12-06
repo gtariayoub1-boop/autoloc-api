@@ -37,4 +37,18 @@ public class AgenceController {
     public void removeAgence(@PathVariable("agence-id") Long agenceId) {
         agenceService.deleteAgence(agenceId);
     }
+
+    // ======================= Atelier Keywords =======================
+
+    // 4. GET /agence/ville/Tunis
+    @GetMapping("/ville/{ville}")
+    public List<Agence> parVille(@PathVariable("ville") String ville) {
+        return agenceService.findByVille(ville);
+    }
+
+    // 7. GET /agence/nom-termine?suffixe=Centre
+    @GetMapping("/nom-termine")
+    public List<Agence> nomTermine(@RequestParam("suffixe") String suffixe) {
+        return agenceService.findByNomSeTerminantPar(suffixe);
+    }
 }

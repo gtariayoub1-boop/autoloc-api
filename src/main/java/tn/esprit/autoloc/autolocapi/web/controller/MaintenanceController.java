@@ -1,5 +1,7 @@
 package tn.esprit.autoloc.autolocapi.web.controller;
 
+import org.springframework.format.annotation.DateTimeFormat;
+import java.time.LocalDate;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.autolocapi.domain.Maintenance;
@@ -36,5 +38,15 @@ public class MaintenanceController {
     @DeleteMapping("/remove-maintenance/{maintenance-id}")
     public void removeMaintenance(@PathVariable("maintenance-id") Long maintenanceId) {
         maintenanceService.deleteMaintenance(maintenanceId);
+    }
+
+    // ======================= Atelier Keywords =======================
+
+    // 16. GET /maintenance/date-fin-entre?debut=2026-01-01&fin=2026-12-31
+    @GetMapping("/date-fin-entre")
+    public List<Maintenance> dateFinEntre(
+            @RequestParam("debut") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+            @RequestParam("fin") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return maintenanceService.findByDateFinEntre(debut, fin);
     }
 }

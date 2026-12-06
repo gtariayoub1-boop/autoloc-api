@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.autolocapi.service;
 
+import java.time.LocalDate;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.autolocapi.domain.Maintenance;
@@ -39,5 +40,12 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     @Override
     public void deleteMaintenance(Long idMaintenance) {
         maintenanceRepository.deleteById(idMaintenance);
+    }
+
+    // ======================= Atelier Keywords =======================
+
+    @Override
+    public List<Maintenance> findByDateFinEntre(LocalDate debut, LocalDate fin) {
+        return maintenanceRepository.findByDateFinBetween(debut, fin);
     }
 }

@@ -9,4 +9,8 @@ public interface IAgenceService {
     Agence retrieveAgence(Long idAgence);
     List<Agence> retrieveAllAgences();
     void deleteAgence(Long idAgence);
+
+    // ---------- Atelier Keywords ----------
+    List<Agence> findByVille(String ville);              // 4
+    List<Agence> findByNomSeTerminantPar(String suffixe); // 7
 }

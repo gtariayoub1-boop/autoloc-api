@@ -27,9 +27,4 @@ public class Equipement {
     @JsonIgnore
     @ManyToMany(mappedBy = "equipements", fetch = FetchType.LAZY)
     private Set<Vehicule> vehicules;
-
-    // Client
-    @JsonIgnore
-    @OneToMany(mappedBy = "client", cascade = CascadeType.PERSIST)
-    private Set<Reservation> reservations;
 }
